@@ -2,25 +2,394 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELITE STORE</title>
-    <style>
-        body {
-            background: linear-gradient(135deg, #101020, #25204a);
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 100px 20px;
-        }
-        h1 {
-            font-size: 55px;
-            color: #a78bfa;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITE STORE | Gaming Marketplace</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080a10;
+    color: white;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(8,10,16,.94);
+    border-bottom: 1px solid #b68b36;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #e8b94f;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #e8b94f;
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+    background:
+    radial-gradient(ellipse at 50% 40%, #55401c 0%, transparent 50%),
+    linear-gradient(135deg,#101827,#080a10 65%);
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        125deg,
+        transparent 0px,
+        transparent 90px,
+        rgba(255,255,255,.018) 91px,
+        transparent 93px
+    );
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid #d5a843;
+    color: #e8b94f;
+    padding: 10px 22px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 9vw, 95px);
+    font-weight: 1000;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg,#fff,#e8b94f,#fff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #b7bdca;
+    font-size: 18px;
+    margin: 25px 0 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg,#e8b94f,#9e7021);
+    color: #111;
+    font-weight: 900;
+    text-decoration: none;
+    transition: .3s;
+    margin: 5px;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 35px #d5a84355;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #d5a843;
+    color: #e8b94f;
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.section-title span {
+    color: #e8b94f;
+}
+
+.subtitle {
+    text-align: center;
+    color: #939baa;
+    margin-bottom: 50px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.product {
+    background: linear-gradient(145deg,#171c28,#0e111a);
+    border: 1px solid #303441;
+    border-radius: 15px;
+    padding: 35px 25px;
+    text-align: center;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    border-color: #e8b94f;
+    box-shadow: 0 15px 40px #0008;
+}
+
+.product .emoji {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.product h3 {
+    margin-bottom: 15px;
+    color: #e8b94f;
+}
+
+.product p {
+    color: #aab0bc;
+    line-height: 1.6;
+}
+
+.about {
+    background: #10141e;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.8;
+    color: #adb4c1;
+}
+
+.socials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+
+.social {
+    display: block;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    background: #171c28;
+    border: 1px solid #303441;
+    transition: .3s;
+}
+
+.social:hover {
+    border-color: #e8b94f;
+    transform: translateY(-5px);
+}
+
+.social strong {
+    display: block;
+    font-size: 20px;
+    color: #e8b94f;
+    margin-bottom: 10px;
+}
+
+.discord {
+    text-align: center;
+    background: linear-gradient(135deg,#242039,#111522);
+    border-top: 1px solid #d5a843;
+    border-bottom: 1px solid #d5a843;
+}
+
+footer {
+    padding: 35px;
+    text-align: center;
+    color: #7d8593;
+    background: #07090e;
+}
+
+footer span {
+    color: #e8b94f;
+}
+
+@media(max-width:650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+    section {
+        padding: 65px 6%;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>ELITE STORE</h1>
-    <p>Willkommen in unserem Shop!</p>
+
+<header>
+    <div class="logo">ELITE STORE</div>
+    <nav>
+        <a href="#home">Start</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">Über uns</a>
+        <a href="#socials">Socials</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO THE ELITE COMMUNITY</div>
+        <h1>ELITE STORE</h1>
+        <p>Gaming. Creativity. Community. Everything in one place.</p>
+        <a href="#shop" class="btn">SHOP ENTDECKEN</a>
+        <a href="https://discord.gg/3PrFThXYJw"
+           class="btn btn-outline">DISCORD BEITRETEN</a>
+    </div>
+</section>
+
+<section id="shop">
+    <h2 class="section-title">UNSER <span>SHOP</span></h2>
+    <p class="subtitle">Entdecke unsere Gaming-Angebote und digitalen Produkte.</p>
+
+    <div class="products">
+        <div class="product">
+            <div class="emoji">🎮</div>
+            <h3>FORTNITE</h3>
+            <p>Entdecke unsere Fortnite-Angebote.</p>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🧱</div>
+            <h3>ROBLOX</h3>
+            <p>Roblox-GUIs und kreative Projekte.</p>
+        </div>
+
+        <div class="product">
+            <div class="emoji">💻</div>
+            <h3>3D MODELS</h3>
+            <p>Digitale 3D-Projekte und Modelle.</p>
+        </div>
+
+        <div class="product">
+            <div class="emoji">⚡</div>
+            <h3>SERVICES</h3>
+            <p>Weitere Gaming- und Design-Angebote.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">ABOUT <span>ELITE</span></h2>
+    <p>
+        Willkommen im ELITE STORE!
+        Wir verbinden Gaming, Kreativität und Community.
+        Unser Ziel ist es, eine starke Plattform für Gaming-Fans
+        und digitale Projekte aufzubauen.
+    </p>
+</section>
+
+<section id="socials">
+    <h2 class="section-title">FOLLOW <span>US</span></h2>
+    <p class="subtitle">Bleib mit uns verbunden.</p>
+
+    <div class="socials">
+        <a class="social"
+           href="https://www.tiktok.com/@optimist_live"
+           target="_blank">
+            <strong>TIKTOK</strong>
+            @optimist_live
+        </a>
+
+        <a class="social"
+           href="https://www.youtube.com/@OPtimist_live8640"
+           target="_blank">
+            <strong>YOUTUBE</strong>
+            Optimist Live
+        </a>
+
+        <a class="social"
+           href="https://www.twitch.tv/optimist_live8640"
+           target="_blank">
+            <strong>TWITCH</strong>
+            Optimist Live
+        </a>
+
+        <a class="social"
+           href="https://discord.gg/3PrFThXYJw"
+           target="_blank">
+            <strong>DISCORD</strong>
+            Join our community
+        </a>
+    </div>
+</section>
+
+<section class="discord">
+    <h2 class="section-title">JOIN THE <span>ELITE</span></h2>
+    <p class="subtitle">Werde Teil unserer Community!</p>
+    <a class="btn"
+       href="https://discord.gg/3PrFThXYJw"
+       target="_blank">DISCORD JOINEN</a>
+</section>
+
+</main>
+
+<footer>
+    © 2026 <span>ELITE STORE</span> | Created by Optimist Live
+</footer>
+
 </body>
 </html>
