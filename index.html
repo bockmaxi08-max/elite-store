@@ -6,523 +6,620 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090914">
 <meta name="description" content="ELITE STORE – Gaming GUIs, Angebote und Community.">
-<title>ELITE STORE | Gaming Shop</title>
+<title>ELITE STORE | Official Gaming Shop</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
-
 :root {
-  --bg: #090914;
-  --panel: rgba(20, 20, 42, .85);
-  --purple: #9b5cff;
-  --blue: #39a7ff;
-  --gold: #ffd45c;
-  --white: #f7f5ff;
+  --bg:#080811;
+  --panel:#121225;
+  --purple:#a45cff;
+  --blue:#428dff;
+  --gold:#ffd45c;
+  --muted:#a6a4bb;
+  --white:#fff;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
 body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: Inter, Arial, sans-serif;
-  overflow-x: hidden;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
 }
+a { color:inherit; text-decoration:none; }
+button,input { font:inherit; }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
   background:
-    radial-gradient(ellipse at 15% 20%, #5e27a955, transparent 38%),
-    radial-gradient(ellipse at 85% 70%, #1269a955, transparent 40%),
-    linear-gradient(135deg, #090914, #101027 55%, #080812);
+    radial-gradient(ellipse at 10% 15%,#7024b944,transparent 35%),
+    radial-gradient(ellipse at 90% 60%,#176ac744,transparent 40%),
+    linear-gradient(140deg,#080811,#111128,#080811);
 }
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  opacity: .14;
+body:after {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.12;
   background-image:
-    linear-gradient(#ffffff18 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff18 1px, transparent 1px);
-  background-size: 45px 45px;
-  mask-image: linear-gradient(to bottom, black, transparent 90%);
-  pointer-events: none;
+    linear-gradient(#ffffff20 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff20 1px,transparent 1px);
+  background-size:48px 48px;
 }
 
-a { color: inherit; text-decoration: none; }
+.promo {
+  background:linear-gradient(90deg,#7134d8,#2869d9,#7134d8);
+  background-size:200% 100%;
+  animation:shine 8s linear infinite;
+  padding:10px 15px;
+  text-align:center;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+@keyframes shine {
+  to { background-position:200% 0; }
+}
 
 header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: #090914dc;
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid #ffffff16;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:#090914eF;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #ffffff15;
 }
-
 .nav {
-  max-width: 1200px;
-  margin: auto;
-  padding: 17px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  max-width:1200px;
+  margin:auto;
+  padding:17px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
-
 .logo {
-  font-family: Orbitron, sans-serif;
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 1px;
+  font-family:Orbitron,sans-serif;
+  font-weight:900;
+  font-size:21px;
+  letter-spacing:1px;
 }
-
-.logo span { color: var(--purple); }
-
-nav { display: flex; gap: 25px; align-items: center; }
-
+.logo span { color:var(--purple); }
+nav { display:flex; gap:23px; }
 nav a {
-  color: #c9c5df;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .2s;
+  font-size:12px;
+  font-weight:800;
+  color:#c7c4d9;
+  transition:.2s;
 }
+nav a:hover { color:white; }
 
-nav a:hover { color: white; }
-
-.nav-button, .button {
-  display: inline-block;
-  padding: 13px 20px;
-  border-radius: 10px;
-  background: linear-gradient(110deg, #8b45f5, #347df4);
-  color: white;
-  font-weight: 800;
-  font-size: 13px;
-  box-shadow: 0 0 25px #8249f455;
-  transition: .25s;
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  padding:13px 20px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  background:linear-gradient(110deg,#994cf5,#347df4);
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:0 0 25px #8249f444;
+  transition:.25s;
 }
-
-.nav-button:hover, .button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 35px #8249f477;
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px #8249f466;
+}
+.btn-outline {
+  background:#ffffff0b;
+  border:1px solid #ffffff30;
+  box-shadow:none;
 }
 
 .hero {
-  max-width: 1200px;
-  min-height: 570px;
-  margin: auto;
-  padding: 110px 22px 85px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
+  max-width:1200px;
+  min-height:570px;
+  margin:auto;
+  padding:100px 22px 80px;
+  display:grid;
+  grid-template-columns:1.4fr .8fr;
+  align-items:center;
+  gap:55px;
 }
-
-.hero-content { max-width: 700px; }
-
-.eyebrow {
-  display: inline-block;
-  border: 1px solid #a56cff66;
-  background: #9b5cff18;
-  color: #c9a7ff;
-  padding: 9px 14px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
+.tag {
+  display:inline-block;
+  padding:9px 14px;
+  border:1px solid #a45cff66;
+  border-radius:30px;
+  background:#a45cff18;
+  color:#d0adff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:24px;
 }
-
 h1 {
-  font-family: Orbitron, sans-serif;
-  font-size: clamp(42px, 7vw, 82px);
-  line-height: 1.08;
-  font-weight: 900;
-  letter-spacing: -3px;
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(42px,7vw,78px);
+  line-height:1.12;
+  letter-spacing:-3px;
 }
-
 .gradient {
-  background: linear-gradient(100deg, #bd8cff, #5cbaff, #ffffff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background:linear-gradient(100deg,#c18bff,#5bbcff,#fff);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
 }
-
 .hero p {
-  color: #aaa9c3;
-  line-height: 1.8;
-  font-size: 16px;
-  max-width: 540px;
-  margin: 25px 0 30px;
+  color:var(--muted);
+  max-width:570px;
+  line-height:1.8;
+  margin:23px 0 28px;
+  font-size:15px;
 }
+.actions { display:flex; gap:12px; flex-wrap:wrap; }
 
-.hero-buttons { display: flex; flex-wrap: wrap; gap: 13px; }
-
-.button.secondary {
-  background: #ffffff0d;
-  border: 1px solid #ffffff25;
-  box-shadow: none;
+.hero-visual {
+  position:relative;
+  min-height:340px;
+  display:grid;
+  place-items:center;
 }
-
-.hero-card {
-  width: 290px;
-  min-width: 240px;
-  padding: 30px;
-  border-radius: 22px;
-  border: 1px solid #a46bff55;
-  background: linear-gradient(145deg, #30205b99, #11172cdd);
-  box-shadow: 0 0 70px #7843e333;
-  transform: rotate(3deg);
-  animation: float 4s ease-in-out infinite;
+.orb {
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#d4b0ff,#7c39d8 30%,#142b70 70%,#090914);
+  box-shadow:0 0 60px #9b5cff77,0 0 130px #347df444;
+  animation:float 5s ease-in-out infinite;
+  display:grid;
+  place-items:center;
+  border:1px solid #ffffff55;
 }
-
-.hero-card .big {
-  font-family: Orbitron, sans-serif;
-  font-size: 56px;
-  font-weight: 900;
-  color: var(--gold);
+.orb span {
+  font-family:Orbitron,sans-serif;
+  font-size:38px;
+  font-weight:900;
+  text-shadow:0 3px 25px #000;
 }
-
-.hero-card h3 {
-  font-family: Orbitron, sans-serif;
-  font-size: 17px;
-  margin: 8px 0;
+.orb-label {
+  position:absolute;
+  bottom:12px;
+  right:0;
+  padding:15px 20px;
+  border:1px solid #ffffff25;
+  border-radius:13px;
+  background:#14142beF;
+  font-weight:900;
+  box-shadow:0 0 35px #8c4de433;
 }
-
-.hero-card p { margin: 0; font-size: 13px; }
-
 @keyframes float {
-  0%, 100% { transform: translateY(0) rotate(3deg); }
-  50% { transform: translateY(-15px) rotate(1deg); }
+  0%,100% { transform:translateY(0) rotate(-4deg); }
+  50% { transform:translateY(-16px) rotate(4deg); }
 }
 
-section { padding: 75px 22px; }
-
-.container { max-width: 1100px; margin: auto; }
-
-.section-heading { text-align: center; margin-bottom: 38px; }
-
-.section-heading h2 {
-  font-family: Orbitron, sans-serif;
-  font-size: clamp(25px, 4vw, 37px);
-  margin-bottom: 12px;
+section { padding:75px 22px; }
+.container { max-width:1100px; margin:auto; }
+.heading { text-align:center; margin-bottom:35px; }
+.heading h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(25px,4vw,36px);
+  margin-bottom:12px;
 }
-
-.section-heading p { color: #a7a5bd; font-size: 14px; }
+.heading p { color:var(--muted); font-size:14px; }
 
 .sale {
-  border: 1px solid #ffd45c66;
+  text-align:center;
+  padding:38px 20px;
+  border:1px solid #ffd45c66;
+  border-radius:22px;
   background:
-    radial-gradient(ellipse at top right, #a66a1e44, transparent 55%),
-    linear-gradient(135deg, #21172b, #121528);
-  border-radius: 22px;
-  padding: 38px;
-  text-align: center;
-  box-shadow: 0 0 55px #e6a52a12;
+    radial-gradient(ellipse at top right,#a66a1e44,transparent 55%),
+    linear-gradient(135deg,#21172b,#121528);
+  box-shadow:0 0 55px #e6a52a12;
 }
-
 .sale-label {
-  display: inline-block;
-  color: #241700;
-  background: var(--gold);
-  border-radius: 30px;
-  padding: 8px 14px;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1px;
+  display:inline-block;
+  padding:8px 14px;
+  background:var(--gold);
+  color:#241700;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:900;
 }
-
 .sale h2 {
-  font-family: Orbitron, sans-serif;
-  font-size: clamp(32px, 6vw, 58px);
-  color: var(--gold);
-  margin: 18px 0 8px;
+  font-family:Orbitron,sans-serif;
+  color:var(--gold);
+  font-size:clamp(35px,6vw,58px);
+  margin:18px 0 8px;
 }
-
-.sale h3 { font-size: 18px; margin-bottom: 10px; }
-
-.sale p { color: #c5bfd0; font-size: 14px; }
-
+.sale h3 { margin-bottom:12px; }
+.sale p { color:#c5bfd0; font-size:14px; }
 .countdown {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 30px 0 20px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:27px 0 18px;
 }
-
-.time-box {
-  min-width: 85px;
-  padding: 16px 12px;
-  border-radius: 12px;
-  background: #080811a8;
-  border: 1px solid #ffd45c44;
+.time {
+  min-width:80px;
+  padding:15px 10px;
+  border:1px solid #ffd45c44;
+  background:#080811aa;
+  border-radius:12px;
 }
-
-.time-box strong {
-  display: block;
-  color: var(--gold);
-  font-family: Orbitron, sans-serif;
-  font-size: 27px;
+.time strong {
+  display:block;
+  color:var(--gold);
+  font-family:Orbitron,sans-serif;
+  font-size:26px;
 }
-
-.time-box span {
-  display: block;
-  color: #aaa5b7;
-  font-size: 10px;
-  margin-top: 5px;
-  text-transform: uppercase;
+.time small {
+  display:block;
+  color:#aaa5b7;
+  font-size:10px;
+  margin-top:5px;
 }
+.muted { color:var(--muted); }
 
-.offer-note { font-size: 12px !important; color: #aaa5b7 !important; }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
-
-.product {
-  background: var(--panel);
-  border: 1px solid #ffffff17;
-  border-radius: 17px;
-  padding: 27px;
-  transition: .25s;
+.card {
+  padding:25px;
+  border-radius:17px;
+  background:linear-gradient(145deg,#19192f,#10101e);
+  border:1px solid #ffffff18;
+  transition:.25s;
 }
-
-.product:hover {
-  transform: translateY(-7px);
-  border-color: #9b5cff99;
-  box-shadow: 0 12px 35px #7d4be322;
+.card:hover {
+  transform:translateY(-7px);
+  border-color:#a45cff99;
+  box-shadow:0 15px 40px #864bdb22;
 }
-
-.product-icon {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  background: #9b5cff22;
-  font-size: 25px;
-  margin-bottom: 20px;
+.card-icon {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:#a45cff20;
+  font-size:24px;
+  margin-bottom:18px;
 }
-
-.product h3 { font-size: 17px; margin-bottom: 10px; }
-
-.product p {
-  color: #aaa9bd;
-  font-size: 13px;
-  line-height: 1.7;
-  min-height: 65px;
+.card h3 { margin-bottom:10px; font-size:17px; }
+.card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  min-height:65px;
 }
-
-.product .discount {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 900;
-  margin: 15px 0;
+.card .discount {
+  color:var(--gold);
+  font-weight:900;
+  font-size:12px;
+  margin:15px 0;
 }
+.card .btn { width:100%; }
 
-.product .button { width: 100%; text-align: center; }
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.info {
+  padding:23px;
+  background:#151529;
+  border:1px solid #ffffff16;
+  border-radius:15px;
+}
+.info b { display:block; margin-bottom:9px; }
+.info p { color:var(--muted); font-size:13px; line-height:1.7; }
 
 .giveaway {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 30px;
-  padding: 38px;
-  border-radius: 22px;
-  border: 1px solid #9b5cff66;
-  background: linear-gradient(135deg, #241747, #101b35);
+  display:grid;
+  grid-template-columns:1fr .7fr;
+  gap:25px;
+  align-items:center;
+  padding:38px;
+  border-radius:22px;
+  border:1px solid #a45cff66;
+  background:linear-gradient(135deg,#251747,#101b35);
 }
-
-.giveaway .number {
-  font-family: Orbitron, sans-serif;
-  font-size: clamp(42px, 7vw, 65px);
-  color: #c18cff;
-  font-weight: 900;
+.giveaway-number {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(40px,7vw,62px);
+  font-weight:900;
+  color:#c18cff;
 }
-
 .giveaway h3 {
-  font-family: Orbitron, sans-serif;
-  font-size: 23px;
-  margin: 12px 0;
+  font-family:Orbitron,sans-serif;
+  margin:12px 0;
 }
-
 .giveaway p {
-  color: #bcb8d0;
-  line-height: 1.7;
-  font-size: 14px;
-  margin-bottom: 22px;
+  color:#c0bbd0;
+  line-height:1.7;
+  font-size:14px;
+  margin-bottom:22px;
+}
+.gift {
+  text-align:center;
+  font-size:95px;
+  filter:drop-shadow(0 0 30px #a45cff88);
+  animation:float 4s ease-in-out infinite;
 }
 
-.giveaway-visual {
-  text-align: center;
-  font-size: 85px;
-  filter: drop-shadow(0 0 25px #9b5cff77);
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.step {
+  background:#151529;
+  border:1px solid #ffffff16;
+  border-radius:15px;
+  padding:24px;
+}
+.step-number {
+  color:var(--purple);
+  font-family:Orbitron,sans-serif;
+  font-size:25px;
+  font-weight:900;
+  margin-bottom:13px;
+}
+.step h3 { font-size:15px; margin-bottom:9px; }
+.step p { color:var(--muted); font-size:13px; line-height:1.7; }
+
+.faq { max-width:800px; margin:auto; }
+details {
+  background:#151529;
+  border:1px solid #ffffff18;
+  border-radius:12px;
+  padding:18px 20px;
+  margin-bottom:10px;
+}
+summary { cursor:pointer; font-weight:800; font-size:14px; }
+details p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  padding-top:13px;
+}
+
+.support {
+  text-align:center;
+  padding:40px 20px;
+  border-radius:20px;
+  background:linear-gradient(120deg,#241747,#10264a);
+  border:1px solid #8e65ff55;
+}
+.support h2 {
+  font-family:Orbitron,sans-serif;
+  margin-bottom:12px;
+}
+.support p {
+  color:#c2bfd2;
+  margin-bottom:22px;
+  font-size:14px;
+  line-height:1.7;
 }
 
 .socials {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
 }
-
 .social {
-  text-align: center;
-  padding: 22px 10px;
-  background: #17172b;
-  border: 1px solid #ffffff17;
-  border-radius: 13px;
-  font-weight: 800;
-  font-size: 13px;
-  transition: .2s;
+  text-align:center;
+  padding:20px 10px;
+  background:#17172b;
+  border:1px solid #ffffff18;
+  border-radius:13px;
+  font-weight:800;
+  font-size:13px;
+  transition:.2s;
 }
-
 .social:hover {
-  background: #30204c;
-  transform: translateY(-4px);
+  background:#30204c;
+  transform:translateY(-4px);
 }
 
 footer {
-  border-top: 1px solid #ffffff15;
-  padding: 30px 20px;
-  text-align: center;
-  color: #85839a;
-  font-size: 12px;
-  line-height: 2;
+  padding:30px 20px;
+  text-align:center;
+  border-top:1px solid #ffffff16;
+  color:#85839a;
+  font-size:12px;
+  line-height:2;
 }
-
-footer strong { color: #c19aff; }
-
-@media (max-width: 750px) {
-  nav { display: none; }
-  .hero {
-    min-height: auto;
-    padding-top: 75px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .hero-card { align-self: center; }
-  .grid { grid-template-columns: 1fr; }
-  .giveaway { grid-template-columns: 1fr; }
-  .giveaway-visual { order: -1; }
-  .socials { grid-template-columns: repeat(2, 1fr); }
-  .sale { padding: 27px 15px; }
-  .time-box { min-width: 70px; }
-}
+footer strong { color:#c19aff; }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity .7s ease, transform .7s ease;
+  opacity:0;
+  transform:translateY(20px);
+  transition:.7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+#topButton {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:30;
+  width:44px;
+  height:44px;
+  border:1px solid #ffffff33;
+  border-radius:12px;
+  background:#292044;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  display:none;
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+@media(max-width:800px) {
+  nav { display:none; }
+  .hero {
+    grid-template-columns:1fr;
+    padding-top:65px;
+    gap:10px;
+  }
+  .hero-visual { min-height:300px; }
+  .cards,.info-grid,.steps { grid-template-columns:1fr; }
+  .giveaway { grid-template-columns:1fr; }
+  .gift { order:-1; }
+  .socials { grid-template-columns:repeat(2,1fr); }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div class="promo">
+  🎆 NEUJAHRS-SPECIAL 2027 · 50 % RABATT AUF ALLE ROBLOX GUIs · NUR BIS 31.01.2027
+</div>
+
 <header>
   <div class="nav">
     <a class="logo" href="#start">ELITE<span>STORE</span></a>
     <nav>
       <a href="#start">START</a>
-      <a href="#rabatt">RABATT</a>
+      <a href="#angebote">ANGEBOTE</a>
       <a href="#shop">SHOP</a>
-      <a href="#giveaway">GIVEAWAY</a>
-      <a href="#social">SOCIALS</a>
+      <a href="#ablauf">BESTELLEN</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <a class="nav-button" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">DISCORD ↗</a>
+    <a class="btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">DISCORD ↗</a>
   </div>
 </header>
 
 <main>
+
 <section class="hero" id="start">
-  <div class="hero-content">
-    <span class="eyebrow">⚡ YOUR GAMING EXPERIENCE</span>
+  <div>
+    <span class="tag">⚡ YOUR GAMING EXPERIENCE</span>
     <h1>WELCOME TO<br><span class="gradient">ELITE STORE</span></h1>
     <p>
       Entdecke unsere Gaming-GUIs, sichere dir besondere Angebote
       und werde Teil unserer Community. Dein nächstes Upgrade beginnt hier!
     </p>
-    <div class="hero-buttons">
-      <a class="button" href="#shop">SHOP ENTDECKEN</a>
-      <a class="button secondary" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">DISCORD BEITRETEN</a>
+    <div class="actions">
+      <a class="btn" href="#shop">SHOP ENTDECKEN</a>
+      <a class="btn btn-outline" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">COMMUNITY BEITRETEN</a>
     </div>
   </div>
 
-  <div class="hero-card">
-    <div class="big">50%</div>
-    <h3>MEGA RABATT</h3>
-    <p>Auf alle GUIs – jetzt im ELITE STORE!</p>
+  <div class="hero-visual">
+    <div class="orb"><span>ELITE</span></div>
+    <div class="orb-label">50 % RABATT ⚡</div>
   </div>
 </section>
 
-<section id="rabatt">
+<section id="angebote">
   <div class="container">
     <div class="sale reveal">
       <span class="sale-label">🎆 NEUJAHRSRABATT 2027</span>
       <h2>50 % RABATT</h2>
       <h3>AUF ALLE ROBLOX GUIs!</h3>
-      <p>Feiere das neue Jahr mit unserem besonderen ELITE STORE Angebot.</p>
+      <p>Starte mit neuen Angeboten ins neue Jahr.</p>
 
-      <div class="countdown" aria-label="Countdown bis zum Ende des Rabatts">
-        <div class="time-box"><strong id="days">--</strong><span>Tage</span></div>
-        <div class="time-box"><strong id="hours">--</strong><span>Stunden</span></div>
-        <div class="time-box"><strong id="minutes">--</strong><span>Minuten</span></div>
-        <div class="time-box"><strong id="seconds">--</strong><span>Sekunden</span></div>
+      <div class="countdown">
+        <div class="time"><strong id="days">--</strong><small>TAGE</small></div>
+        <div class="time"><strong id="hours">--</strong><small>STUNDEN</small></div>
+        <div class="time"><strong id="minutes">--</strong><small>MINUTEN</small></div>
+        <div class="time"><strong id="seconds">--</strong><small>SEKUNDEN</small></div>
       </div>
-
-      <p class="offer-note" id="countdown-message">Angebot endet am 31.01.2027 um 23:59 Uhr.</p>
+      <p id="countdownMessage">Angebot endet am 31.01.2027 um 23:59 Uhr.</p>
       <br>
-      <a class="button" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">RABATT IM DISCORD ANSEHEN</a>
+      <a class="btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">ANGEBOT ANSEHEN</a>
     </div>
   </div>
 </section>
 
 <section id="shop">
   <div class="container">
-    <div class="section-heading reveal">
+    <div class="heading reveal">
       <h2>UNSER <span class="gradient">SHOP</span></h2>
-      <p>Entdecke unsere Angebote und werde Teil der ELITE.</p>
+      <p>Entdecke unsere Angebote und finde deine passende GUI.</p>
     </div>
 
-    <div class="grid">
-      <article class="product reveal">
-        <div class="product-icon">🎮</div>
+    <div style="max-width:480px;margin:0 auto 25px">
+      <input id="search" type="search" placeholder="🔎 Produkte durchsuchen..."
+        aria-label="Produkte durchsuchen"
+        style="width:100%;padding:15px 18px;border-radius:12px;border:1px solid #ffffff25;background:#151529;color:white;outline:none">
+    </div>
+
+    <div class="cards" id="productCards">
+      <article class="card reveal" data-search="roblox gui">
+        <div class="card-icon">🎮</div>
         <h3>ROBLOX GUIs</h3>
-        <p>Entdecke unsere Roblox-GUIs und finde passende Angebote für dein Projekt.</p>
+        <p>Entdecke unsere Roblox-GUIs und passende Angebote für dein Projekt.</p>
         <div class="discount">🔥 50 % NEUJAHRSRABATT</div>
-        <a class="button" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">IM DISCORD ANSEHEN</a>
+        <a class="btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">IM DISCORD ANSEHEN</a>
       </article>
 
-      <article class="product reveal">
-        <div class="product-icon">⚡</div>
+      <article class="card reveal" data-search="elite gui gaming">
+        <div class="card-icon">⚡</div>
         <h3>ELITE GUIs</h3>
-        <p>Weitere GUI-Angebote und Informationen findest du direkt in unserer Community.</p>
+        <p>Weitere GUI-Angebote und Informationen findest du in unserer Community.</p>
         <div class="discount">🔥 50 % RABATT</div>
-        <a class="button" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">ZUM SHOP</a>
+        <a class="btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">ZUM SHOP</a>
       </article>
 
-      <article class="product reveal">
-        <div class="product-icon">💎</div>
+      <article class="card reveal" data-search="updates neuheiten">
+        <div class="card-icon">💎</div>
         <h3>NEUE UPDATES</h3>
         <p>Bleib auf dem Laufenden und verpasse keine neuen Produkte und Aktionen.</p>
         <div class="discount">✨ NEUES IM DISCORD</div>
-        <a class="button" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">MEHR ERFAHREN</a>
+        <a class="btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">MEHR ERFAHREN</a>
       </article>
+    </div>
+    <p id="noResults" style="display:none;text-align:center;color:#aaa;margin-top:20px">Keine passenden Produkte gefunden.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="heading reveal">
+      <h2>WARUM <span class="gradient">ELITE STORE?</span></h2>
+      <p>Alles Wichtige auf einen Blick.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info reveal">
+        <b>⚡ Besondere Angebote</b>
+        <p>Entdecke unsere aktuellen Rabattaktionen und neuen Produkte.</p>
+      </div>
+      <div class="info reveal">
+        <b>💬 Community</b>
+        <p>Fragen und Informationen direkt über unseren Discord-Server.</p>
+      </div>
+      <div class="info reveal">
+        <b>🛠️ Support</b>
+        <p>Bei Fragen zu Angeboten oder Bestellungen kannst du uns kontaktieren.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -531,28 +628,94 @@ footer strong { color: #c19aff; }
   <div class="container">
     <div class="giveaway reveal">
       <div>
-        <span class="eyebrow">🎁 COMMUNITY SPECIAL</span>
-        <div class="number">150 MEMBERS</div>
+        <span class="tag">🎁 COMMUNITY SPECIAL</span>
+        <div class="giveaway-number">150 MEMBERS</div>
         <h3>GIVEAWAY!</h3>
         <p>
           Sobald unser Discord 150 Mitglieder erreicht, startet das
-          angekündigte Fortnite-Gewinnspiel. Alle weiteren Informationen
-          und Teilnahmebedingungen gibt es dann im Discord.
+          angekündigte Fortnite-Gewinnspiel. Weitere Informationen und
+          Teilnahmebedingungen werden im Discord veröffentlicht.
         </p>
-        <a class="button" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">JETZT DISCORD BEITRETEN</a>
+        <a class="btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">DISCORD BEITRETEN</a>
       </div>
-      <div class="giveaway-visual">🎁</div>
+      <div class="gift">🎁</div>
+    </div>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="container">
+    <div class="heading reveal">
+      <h2>SO FUNKTIONIERT <span class="gradient">ES</span></h2>
+      <p>Der Weg zu deinem gewünschten Produkt.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-number">01</div>
+        <h3>Discord öffnen</h3>
+        <p>Besuche unseren Discord und informiere dich über die verfügbaren Produkte.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">02</div>
+        <h3>Produkt auswählen</h3>
+        <p>Schau dir die Produktinformationen und geltenden Bedingungen an.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">03</div>
+        <h3>Support kontaktieren</h3>
+        <p>Bei Fragen oder Interesse hilft dir unser Support im Discord weiter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="heading reveal">
+      <h2>HÄUFIGE <span class="gradient">FRAGEN</span></h2>
+      <p>Die wichtigsten Informationen zum ELITE STORE.</p>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Wo finde ich die Produkte?</summary>
+        <p>Die verfügbaren Produkte und deren Informationen findest du auf unserem Discord-Server.</p>
+      </details>
+      <details>
+        <summary>Wie lange gilt der Neujahrsrabatt?</summary>
+        <p>Der angezeigte Aktionszeitraum endet am 31. Januar 2027 um 23:59 Uhr.</p>
+      </details>
+      <details>
+        <summary>Wo bekomme ich Hilfe?</summary>
+        <p>Bei Fragen kannst du unseren Support über den Discord-Server kontaktieren.</p>
+      </details>
+      <details>
+        <summary>Wann startet das Giveaway?</summary>
+        <p>Das angekündigte Gewinnspiel startet, sobald unser Discord 150 Mitglieder erreicht. Die Teilnahmebedingungen werden dort bekannt gegeben.</p>
+      </details>
+      <details>
+        <summary>Wie erfahre ich von neuen Produkten?</summary>
+        <p>Folge unseren Social-Media-Kanälen oder besuche regelmäßig unseren Discord.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="support reveal">
+      <h2>BRAUCHST DU <span class="gradient">HILFE?</span></h2>
+      <p>Du hast eine Frage zu einem Produkt oder Angebot?<br>Unser Discord ist deine Anlaufstelle.</p>
+      <a class="btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">SUPPORT ÖFFNEN ↗</a>
     </div>
   </div>
 </section>
 
 <section id="social">
   <div class="container">
-    <div class="section-heading reveal">
-      <h2>FOLGE <span class="gradient">UNS</span></h2>
-      <p>Verpasse keine Updates aus dem ELITE STORE.</p>
+    <div class="heading reveal">
+      <h2>FOLLOW <span class="gradient">ELITE</span></h2>
+      <p>Verpasse keine Neuigkeiten und Updates.</p>
     </div>
-
     <div class="socials reveal">
       <a class="social" href="https://www.tiktok.com/@optimist_live" target="_blank" rel="noopener">🎵 TIKTOK</a>
       <a class="social" href="https://www.youtube.com/@OPtimist_live8640" target="_blank" rel="noopener">▶ YOUTUBE</a>
@@ -561,44 +724,71 @@ footer strong { color: #c19aff; }
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
   <strong>ELITE STORE</strong><br>
   Dein Gaming-Shop und deine Community.<br>
-  © 2027 ELITE STORE – Alle Rechte vorbehalten.
+  © 2027 ELITE STORE · Alle Rechte vorbehalten.<br>
+  <span>Kontakt und Support über unseren Discord.</span>
 </footer>
+
+<button id="topButton" aria-label="Zurück nach oben" title="Nach oben">↑</button>
 
 <script>
 const endDate = new Date("2027-01-31T23:59:59+01:00").getTime();
 
 function updateCountdown() {
-  const now = Date.now();
-  const distance = endDate - now;
-  const message = document.getElementById("countdown-message");
+  const distance = endDate - Date.now();
+  const message = document.getElementById("countdownMessage");
 
   if (distance <= 0) {
-    ["days", "hours", "minutes", "seconds"].forEach(id => {
+    ["days","hours","minutes","seconds"].forEach(id => {
       document.getElementById(id).textContent = "00";
     });
     message.textContent = "Der Neujahrsrabatt ist beendet.";
     return;
   }
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((distance / (1000 * 60)) % 60);
-  const seconds = Math.floor((distance / 1000) % 60);
+  const values = {
+    days: Math.floor(distance / 86400000),
+    hours: Math.floor(distance / 3600000) % 24,
+    minutes: Math.floor(distance / 60000) % 60,
+    seconds: Math.floor(distance / 1000) % 60
+  };
 
-  document.getElementById("days").textContent = String(days).padStart(2, "0");
-  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  Object.entries(values).forEach(([id,value]) => {
+    document.getElementById(id).textContent =
+      String(value).padStart(2,"0");
+  });
 }
 
 updateCountdown();
-setInterval(updateCountdown, 1000);
+setInterval(updateCountdown,1000);
 
+// Produktsuche
+const search = document.getElementById("search");
+const products = [...document.querySelectorAll(".card[data-search]")];
+const noResults = document.getElementById("noResults");
+
+search.addEventListener("input", () => {
+  const query = search.value.toLowerCase().trim();
+  let visible = 0;
+
+  products.forEach(product => {
+    const matches =
+      product.dataset.search.includes(query) ||
+      product.innerText.toLowerCase().includes(query);
+
+    product.style.display = matches ? "" : "none";
+    if (matches) visible++;
+  });
+
+  noResults.style.display = visible ? "none" : "block";
+});
+
+// Scroll-Animationen
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -606,9 +796,22 @@ const observer = new IntersectionObserver(entries => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+},{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// Zurück-nach-oben-Button
+const topButton = document.getElementById("topButton");
+
+window.addEventListener("scroll", () => {
+  topButton.style.display = window.scrollY > 500 ? "block" : "none";
+});
+
+topButton.addEventListener("click", () => {
+  window.scrollTo({top:0,behavior:"smooth"});
+});
 </script>
 
 </body>
