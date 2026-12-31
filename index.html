@@ -1,357 +1,591 @@
- background:linear-gradient(120deg,#8b4dff35,#ff4fc825,#36cfff25);
- box-shadow:0 20px 70px #0003;
- text-align:center;
-}
-.discount-box h2{
- font-family:Orbitron,sans-serif;font-size:clamp(25px,4vw,40px);
- margin-bottom:12px;
-}
-.discount-box p{color:#e1dcf5;font-size:13px;line-height:1.8}
-.discount-percent{
- font-family:Orbitron,sans-serif;font-size:clamp(45px,8vw,75px);
- font-weight:900;color:#fff;text-shadow:0 0 30px #ff4fc8;
-}
-.countdown{
- display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0;
-}
-.time-box{
- min-width:75px;padding:13px;border-radius:13px;
- background:#08051b75;border:1px solid #ffffff25;
-}
-.time-box strong{display:block;font:800 25px Orbitron;color:var(--cyan)}
-.time-box span{font-size:9px;color:#cfc5ec}
 
-/* Karten */
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:20px;max-width:1200px;margin:auto;
-}
-.card{
- position:relative;overflow:hidden;padding:25px;
- border-radius:20px;background:var(--glass);
- border:1px solid var(--border);
- backdrop-filter:blur(16px);
- transition:.3s;
-}
-.card:hover{transform:translateY(-7px);border-color:#a98aff;box-shadow:0 15px 40px #0004}
-.card-icon{
- width:65px;height:65px;display:grid;place-items:center;
- margin-bottom:18px;border-radius:17px;
- background:linear-gradient(135deg,#8755ff55,#36cfff35);
- font-size:32px;
-}
-.card-icon img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 10px #0007)}
-.card h3{font:700 16px Orbitron;margin-bottom:10px}
-.card p{font-size:11px;color:#c9c3e2;line-height:1.8}
-.card .card-link{
- display:inline-flex;margin-top:18px;color:var(--cyan);
- font-size:11px;font-weight:700;
-}
-.card-tag{
- position:absolute;top:15px;right:15px;
- padding:5px 9px;border-radius:20px;
- background:#a855f733;border:1px solid #c084fc66;
- font-size:8px;font-weight:800;
-}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171044">
+<title>ELITE STORE 👑 | Gaming Shop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E👑%3C/text%3E%3C/svg%3E">
 
-/* Vorteile */
-.features{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:17px;max-width:1100px;margin:auto;
-}
-.feature{
- padding:23px;border-radius:17px;
- background:#ffffff0b;border:1px solid #ffffff20;
- transition:.3s;
-}
-.feature:hover{transform:translateY(-5px);background:#ffffff14}
-.feature-icon{font-size:27px;margin-bottom:12px}
-.feature h3{font:700 13px Orbitron;margin-bottom:8px}
-.feature p{font-size:10px;color:#c8c1df;line-height:1.8}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-/* Community */
-.community-box{
- max-width:1050px;margin:auto;padding:45px 30px;
- text-align:center;border-radius:25px;
- background:linear-gradient(130deg,#5865f233,#8755ff25,#ff4fc820);
- border:1px solid #ffffff30;
+:root{
+ --purple:#8755ff;
+ --pink:#ff4fc8;
+ --blue:#36cfff;
+ --cyan:#55f4ff;
+ --glass:rgba(255,255,255,.09);
+ --border:rgba(255,255,255,.18);
 }
-.community-box h2{font:800 clamp(25px,4vw,39px) Orbitron;margin-bottom:14px}
-.community-box p{font-size:12px;color:#ddd7f2;line-height:1.9;max-width:650px;margin:auto}
-.community-box .primary-btn{margin-top:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:Poppins,sans-serif;color:white;overflow-x:hidden;
+ background:
+ linear-gradient(135deg,rgba(18,10,65,.88),rgba(40,12,95,.82),rgba(8,30,85,.88)),
+ url("elite-weihnachten.webp") center/cover fixed;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+#progress{height:4px;width:0;position:fixed;top:0;left:0;z-index:9999;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
+.glow{
+ position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle at 15% 20%,#974cff35,transparent 35%),
+ radial-gradient(circle at 85% 70%,#00d9ff25,transparent 35%);
+}
+.orb{position:fixed;width:250px;height:250px;border-radius:50%;filter:blur(90px);opacity:.3;pointer-events:none;z-index:-1;animation:float 12s infinite alternate}
+.orb.one{background:#a14dff;top:15%;left:-100px}
+.orb.two{background:#00d9ff;right:-100px;top:60%;animation-delay:-5s}
+@keyframes float{to{transform:translate(100px,-80px) scale(1.3)}}
+@keyframes up{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes rotate{to{transform:rotate(360deg)}}
 
-/* FAQ */
-.faq-list{max-width:850px;margin:auto;display:grid;gap:12px}
-.faq-item{
- border:1px solid #ffffff25;border-radius:14px;
- background:#ffffff0b;overflow:hidden;
+nav{
+ position:sticky;top:0;z-index:1000;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+ padding:13px 5%;background:#130d3bd9;
+ backdrop-filter:blur(20px);border-bottom:1px solid var(--border);
 }
-.faq-question{
- width:100%;display:flex;justify-content:space-between;align-items:center;
- gap:15px;padding:18px 20px;background:none;border:0;
- color:white;text-align:left;font-weight:700;font-size:12px;cursor:pointer;
+.logo{
+ font-family:Orbitron,sans-serif;font-weight:900;font-size:21px;
+ white-space:nowrap;background:linear-gradient(90deg,#fff,var(--cyan),#c49aff,var(--pink));
+ background-size:200%;animation:shine 5s linear infinite;
+ -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.faq-answer{display:none;padding:0 20px 18px;color:#c9c3e2;font-size:11px;line-height:1.8}
+.nav-links{display:flex;align-items:center;gap:18px}
+.nav-links a{font-size:12px;font-weight:600;opacity:.9;transition:.2s}
+.nav-links a:hover{color:var(--cyan)}
+.discord-btn,.primary-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ border:0;border-radius:12px;padding:12px 17px;color:white;font-weight:700;
+ background:linear-gradient(110deg,#7045ed,#bd4bff,#f04db9);
+ background-size:200%;transition:.25s;cursor:pointer;
+}
+.discord-btn:hover,.primary-btn:hover{transform:translateY(-3px);background-position:100%;box-shadow:0 10px 30px #a04dff55}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.nav-search{
+ display:flex;align-items:center;gap:7px;
+ background:#ffffff12;border:1px solid #ffffff30;
+ padding:8px 11px;border-radius:12px;min-width:170px;
+}
+.nav-search input{width:100%;min-width:0;background:none;border:0;outline:0;color:white;font-size:12px}
+.nav-search input::placeholder{color:#c8bfe0}
+.nav-search button{background:none;border:0;color:white;cursor:pointer;font-size:16px}
+
+section{padding:80px 7%;scroll-margin-top:75px}
+.section-head{text-align:center;max-width:760px;margin:0 auto 38px}
+.eyebrow{display:inline-block;padding:8px 14px;border-radius:30px;background:#9b6aff25;border:1px solid #c09aff55;color:#d8c6ff;font-size:11px;font-weight:700;letter-spacing:1.5px;margin-bottom:14px}
+.section-title{font-family:Orbitron,sans-serif;font-size:clamp(25px,4vw,39px);line-height:1.35;margin-bottom:12px}
+.gradient-text{background:linear-gradient(90deg,#fff,#a9f7ff,#c69cff,#ff9bdc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-desc{color:#d4d0ee;line-height:1.8;font-size:13px}
+
+.hero{min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 7%;position:relative}
+.hero-content{max-width:950px;animation:up .9s ease}
+.hero-badge{display:inline-flex;gap:9px;align-items:center;padding:10px 17px;border-radius:30px;background:#ffffff12;border:1px solid #ffffff38;font-size:11px;font-weight:700;margin-bottom:25px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#55ffb4;box-shadow:0 0 12px #55ffb4}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(42px,8vw,82px);line-height:1.13;font-weight:900;margin-bottom:23px}
+.hero p{max-width:670px;margin:auto;color:#e0dcf5;line-height:1.9;font-size:15px}
+.hero-actions{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.secondary-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff12;font-weight:700;transition:.3s}
+.secondary-btn:hover{background:#ffffff25;transform:translateY(-3px)}
+.hero-stats{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:45px}
+.stat{min-width:145px;padding:16px 21px;border-radius:16px;background:#ffffff10;border:1px solid #ffffff25;backdrop-filter:blur(15px)}
+.stat strong{display:block;font-family:Orbitron,sans-serif;font-size:22px;color:#a9f4ff}
+.stat span{font-size:10px;color:#d4ccec}
+
+.glass{background:var(--glass);border:1px solid var(--border);border-radius:21px;backdrop-filter:blur(18px);box-shadow:0 12px 35px #00000018;transition:.3s}
+.glass:hover{transform:translateY(-5px);border-color:#b9a1ff88;box-shadow:0 15px 40px #895aff28}
+
+.discount-box{max-width:1100px;margin:auto;padding:32px;border:1px solid #ffffff38;border-radius:26px;background:linear-gradient(120deg,#7042eb55,#ff44c033,#19afff33);backdrop-filter:blur(20px)}
+.discount-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.discount-label{color:#ffe0f5;font-weight:700;font-size:11px;letter-spacing:2px}
+.discount-box h2{font-family:Orbitron,sans-serif;font-size:clamp(30px,5vw,50px);margin:10px 0}
+.discount-box h2 span{color:#ffb7ec}
+.discount-box p{font-size:12px;color:#eee3ff;line-height:1.7}
+.discount-art{font-size:75px;filter:drop-shadow(0 0 20px #ff64da)}
+.timer{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.time-unit{min-width:61px;text-align:center;padding:10px;background:#ffffff17;border:1px solid #ffffff30;border-radius:11px}
+.time-unit strong{display:block;font-family:Orbitron;font-size:21px}
+.time-unit span{font-size:9px;color:#e4d8ff;text-transform:uppercase}
+
+.search-panel{max-width:750px;margin:0 auto 28px}
+.main-search{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#ffffff12;border:1px solid #ffffff35;border-radius:15px}
+.main-search span{font-size:20px}
+.main-search input{flex:1;min-width:0;border:0;outline:0;background:none;color:white;font-size:14px}
+.main-search input::placeholder{color:#c8bfdf}
+.category-chips{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.chip{padding:8px 13px;border:1px solid #ffffff30;background:#ffffff0d;color:white;border-radius:30px;font-size:10px;cursor:pointer;transition:.2s}
+.chip.active,.chip:hover{background:#8955ed;border-color:#c3a5ff}
+
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.shop-card{overflow:hidden;position:relative;min-width:0}
+.card-art{height:165px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:65px;background:linear-gradient(135deg,#6043bd,#a54fc5,#328fc5)}
+.card-art:after{content:"";position:absolute;width:175px;height:175px;border:1px solid #ffffff48;border-radius:50%;animation:rotate 18s linear infinite}
+.shop-card:nth-child(2) .card-art{background:linear-gradient(135deg,#087eaa,#5147c6,#ad56c6)}
+.shop-card:nth-child(3) .card-art{background:linear-gradient(135deg,#a13b9d,#6742bc,#2e8fc6)}
+.shop-card:nth-child(4) .card-art{background:linear-gradient(135deg,#205bb5,#763bb7,#db56b5)}
+.shop-card:nth-child(5) .card-art{background:linear-gradient(135deg,#087d9d,#5b4dc9,#b44ac2)}
+.shop-card:nth-child(6) .card-art{background:linear-gradient(135deg,#b34e9a,#7143bd,#267fb4)}
+.shop-card:nth-child(7) .card-art{background:linear-gradient(135deg,#3261ae,#6e50d0,#c34bb8)}
+.card-content{padding:20px}
+.card-tag{display:inline-block;font-size:9px;font-weight:700;color:#e1d5ff;background:#a77aff24;padding:6px 10px;border-radius:20px;margin-bottom:10px}
+.card-content h3{font-size:16px;margin-bottom:8px}
+.card-content p{font-size:11px;color:#d2cdea;line-height:1.7;min-height:39px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px}
+.card-price{font-family:Orbitron;font-size:11px;color:#aaf5ff}
+.card-link{font-size:10px;font-weight:700;padding:9px 12px;border-radius:9px;background:linear-gradient(110deg,#7548ee,#bb4cdd)}
+.no-results{display:none;text-align:center;padding:30px;color:#ded6f5}
+
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.benefit{padding:24px 17px;text-align:center}
+.benefit-icon{font-size:34px;margin-bottom:12px}
+.benefit h3{font-size:13px;margin-bottom:7px}
+.benefit p{font-size:10px;color:#d1cbe8;line-height:1.7}
+
+.giveaway{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:27px;align-items:center;padding:30px}
+.giveaway-art{min-height:250px;border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:95px;background:linear-gradient(135deg,#7545d9,#b74bc6,#258fca)}
+.giveaway h3{font-family:Orbitron;font-size:23px;margin:12px 0}
+.giveaway p{font-size:12px;color:#ded7f5;line-height:1.8}
+.member-progress{margin-top:19px;padding:14px;border-radius:13px;background:#ffffff12;border:1px solid #ffffff22}
+.member-progress strong{color:#b9f4ff}
+.member-progress small{display:block;color:#cfc7e8;margin-top:5px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:25px}
+.step-number{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7950ef,#d34bbf);font-family:Orbitron;font-weight:900;margin-bottom:15px}
+.step h3{font-size:14px;margin-bottom:8px}
+.step p{font-size:11px;color:#d1cbe8;line-height:1.8}
+
+.faq-list{max-width:800px;margin:auto;display:grid;gap:11px}
+.faq-item{padding:17px 19px}
+.faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;color:white;font-weight:600;font-size:13px;cursor:pointer}
+.faq-answer{display:none;padding-top:12px;color:#d3cdea;font-size:11px;line-height:1.8}
 .faq-item.open .faq-answer{display:block}
-.faq-item.open .faq-question span:last-child{transform:rotate(45deg)}
+.faq-question span{font-size:21px;transition:.2s}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
 
-/* Footer */
-footer{
- padding:45px 7% 25px;text-align:center;
- background:#08051bd9;border-top:1px solid #ffffff1c;
-}
-.footer-logo{font:900 23px Orbitron;color:#c9aaff;margin-bottom:12px}
-footer p{font-size:10px;color:#aaa1c7;line-height:1.8}
-.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:18px 0}
-.footer-links a{font-size:10px;color:#d9d2ee}
-.footer-links a:hover{color:var(--cyan)}
-.social-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}
-.social-links a{
- padding:9px 14px;border:1px solid #ffffff25;border-radius:10px;
- background:#ffffff0b;font-size:10px;font-weight:700;
-}
-.social-links a:hover{border-color:var(--cyan);color:var(--cyan)}
-.copyright{margin-top:22px;font-size:9px;color:#81789e}
-
-/* Schneefall und Scroll */
-#topBtn{
- position:fixed;right:22px;bottom:22px;z-index:100;
- width:43px;height:43px;border:1px solid #ffffff35;border-radius:13px;
- background:#8755ff;color:white;font-size:20px;cursor:pointer;
- opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;
-}
-#topBtn.show{opacity:1;visibility:visible;transform:translateY(0)}
-.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.social{padding:21px;text-align:center;display:block}
+.social-icon{font-size:30px;margin-bottom:9px}
+.social h3{font-size:13px}
+.social p{font-size:10px;color:#d2cbe9;margin-top:4px}
+.support-box{max-width:850px;margin:auto;text-align:center;padding:38px;background:linear-gradient(120deg,#7445d755,#b94dc955,#2698d455);border:1px solid #ffffff38;border-radius:24px;backdrop-filter:blur(20px)}
+.support-box h2{font-family:Orbitron;font-size:clamp(21px,4vw,31px);margin-bottom:12px}
+.support-box p{font-size:12px;color:#e4ddf7;line-height:1.8;margin-bottom:22px}
+footer{padding:32px 7%;border-top:1px solid #ffffff24;background:#100b35b8;text-align:center}
+.footer-logo{font-family:Orbitron;font-weight:900;font-size:20px;color:#c9b0ff}
+footer p{font-size:10px;color:#c5bddf;margin-top:9px}
+.footer-links{display:flex;justify-content:center;gap:19px;flex-wrap:wrap;margin-top:15px}
+.footer-links a{font-size:10px;color:#e1d9fa}
+#topBtn{position:fixed;right:18px;bottom:18px;width:43px;height:43px;border:1px solid #ffffff45;border-radius:13px;color:white;background:linear-gradient(135deg,#7445ed,#b84edb);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:900}
+#topBtn.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(20px);transition:.65s}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
-@media(max-width:850px){
- nav{flex-wrap:wrap}
- .nav-links{
-  display:none;position:absolute;top:100%;left:0;right:0;
-  padding:20px 5%;background:#100b35f5;
-  flex-direction:column;align-items:stretch;
-  border-bottom:1px solid var(--border);
- }
- .nav-links.open{display:flex}
- .nav-links>a{padding:9px;font-size:13px}
- .menu-btn{display:block}
- .search-wrap{order:3;width:100%;max-width:none}
- .search-dropdown{width:100%}
+@media(max-width:1000px){
+ .nav-links{gap:10px}
+ .nav-links a{font-size:10px}
+ .nav-search{min-width:125px}
+ .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .benefits,.social-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:600px){
- section{padding:65px 5%}
- .hero{min-height:600px;padding:75px 5%}
- .hero h1{font-size:clamp(37px,12vw,60px)}
- .hero p{font-size:12px}
- .stat{min-width:120px;padding:13px}
- .discount-box{padding:25px 16px}
- .cards{grid-template-columns:1fr}
+@media(max-width:700px){
+ nav{padding:12px 5%;flex-wrap:wrap}
+ .logo{font-size:18px}
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:59px;left:0;right:0;padding:20px;background:#171044f7;flex-direction:column;align-items:stretch;gap:15px;border-bottom:1px solid #ffffff22}
+ .nav-links.open{display:flex}
+ .nav-links a{font-size:13px}
+ .nav-search{width:100%;order:3}
+ .hero{min-height:590px;padding:70px 5%}
+ .hero p{font-size:13px}
+ section{padding:60px 5%}
+ .stat{min-width:105px;padding:12px}
+ .stat strong{font-size:17px}
+ .discount-box{padding:23px 18px}
+ .discount-art{font-size:48px}
+ .shop-grid{grid-template-columns:1fr}
+ .card-art{height:145px}
+ .benefits{grid-template-columns:repeat(2,1fr)}
+ .giveaway{grid-template-columns:1fr;padding:19px}
+ .giveaway-art{min-height:170px;font-size:70px}
+ .steps{grid-template-columns:1fr}
+ .social-grid{grid-template-columns:repeat(2,1fr)}
+ .support-box{padding:27px 18px}
 }
 </style>
 </head>
+
 <body>
-<div class="background-glow"></div>
+<div id="progress"></div>
+<div class="glow"></div>
 <div class="orb one"></div>
 <div class="orb two"></div>
-<div id="progress"></div>
-<canvas id="snow"></canvas>
-<div class="search-backdrop" id="searchBackdrop"></div>
 
 <nav>
- <a href="#" class="logo">👑 ELITE STORE</a>
+ <a href="#home" class="logo">👑 ELITE STORE</a>
  <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen">☰</button>
- <div class="nav-links" id="navLinks">
-  <a href="#start">Start</a>
-  <a href="#angebote">Angebote</a>
-  <a href="#kategorien">Kategorien</a>
-  <a href="#vorteile">Vorteile</a>
-  <a href="#community">Community</a>
-  <a href="#faq">FAQ</a>
+ <div class="nav-search">
+  <span>🔎</span>
+  <input id="topSearch" type="search" placeholder="Shop durchsuchen...">
+  <button id="clearSearch" aria-label="Suche löschen">×</button>
  </div>
- <div class="search-wrap" id="searchWrap">
-  <button class="search-trigger" id="searchTrigger">
-   <span>⌕</span><span class="search-placeholder">Was suchst du?</span><span class="search-key">/</span>
-  </button>
-  <div class="search-dropdown">
-   <div class="search-input-row">
-    <span>⌕</span>
-    <input id="searchInput" type="text" placeholder="Suche nach Angeboten...">
-    <button class="search-close" id="searchClose">×</button>
-   </div>
-   <div class="search-heading">BELIEBTE SUCHEN</div>
-   <div class="suggestions" id="suggestions">
-    <button class="suggestion" data-search="Roblox GUIs"><span class="suggestion-icon">🎮</span><span class="suggestion-text"><strong>Roblox GUIs</strong><small>Designs und Interfaces</small></span><span class="suggestion-arrow">›</span></button>
-    <button class="suggestion" data-search="Fortnite"><span class="suggestion-icon">⚡</span><span class="suggestion-text"><strong>Fortnite</strong><small>Produkte und Coaching</small></span><span class="suggestion-arrow">›</span></button>
-    <button class="suggestion" data-search="Brawl Stars"><span class="suggestion-icon">⭐</span><span class="suggestion-text"><strong>Brawl Stars</strong><small>Gaming-Angebote</small></span><span class="suggestion-arrow">›</span></button>
-   </div>
-   <div class="search-hint">Drücke ESC zum Schließen</div>
-  </div>
- </div>
- <a class="discord-btn" href="https://discord.gg/3PrFThXYJw" target="_blank">Discord ↗</a>
-</nav>  <div class="search-dropdown">
-   <div class="search-input-row">
-    <span>🔎</span>
-    <input id="searchInput" type="text" placeholder="Suche nach Angeboten...">
-    <button class="search-close" id="searchClose">×</button>
-   </div>
-   <div class="search-heading">BELIEBTE SUCHEN</div>
-   <div class="suggestions" id="suggestions">
-    <button class="suggestion" data-search="Roblox GUIs">
-     <span class="suggestion-icon">🎮</span>
-     <span class="suggestion-text"><strong>Roblox GUIs</strong><small>Designs und Interfaces</small></span>
-     <span class="suggestion-arrow">›</span>
-    </button>
-    <button class="suggestion" data-search="Fortnite">
-     <span class="suggestion-icon">⚡</span>
-     <span class="suggestion-text"><strong>Fortnite</strong><small>Produkte und Coaching</small></span>
-     <span class="suggestion-arrow">›</span>
-    </button>
-    <button class="suggestion" data-search="Brawl Stars">
-     <span class="suggestion-icon">⭐</span>
-     <span class="suggestion-text"><strong>Brawl Stars</strong><small>Gaming-Angebote</small></span>
-     <span class="suggestion-arrow">›</span>
-    </button>
-   </div>
-   <div class="search-hint">Drücke ESC zum Schließen</div>
-  </div>
- </div>
-
  <div class="nav-links" id="navLinks">
   <a href="#home">Start</a>
-  <a href="#angebote">Angebote</a>
-  <a href="#vorteile">Vorteile</a>
-  <a href="#community">Community</a>
+  <a href="#shop">Shop</a>
+  <a href="#rabatt">Rabatt</a>
+  <a href="#gewinnspiel">Gewinnspiel</a>
+  <a href="#faq">FAQ</a>
   <a href="#socials">Socials</a>
+  <a href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener" class="discord-btn">💬 Discord</a>
  </div>
- <a class="discord-btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Discord ↗</a>
 </nav>
 
 <header class="hero" id="home">
  <div class="hero-content">
   <div class="hero-badge"><span class="live-dot"></span> WILLKOMMEN IM ELITE STORE</div>
-  <h1>LEVEL UP<br><span class="gradient-text">YOUR GAME</span></h1>
-  <p>Willkommen im ELITE STORE! Entdecke Gaming-Angebote, digitale Produkte und exklusive Community-Vorteile. Alles an einem Ort – werde Teil der Elite!</p>
+  <h1>LEVEL UP<br><span class="gradient-text">YOUR GAME.</span></h1>
+  <p>Dein Shop für Gaming-Produkte, Coaching, Roblox-GUIs und vieles mehr. Entdecke unsere Kategorien und werde Teil der ELITE-Community!</p>
   <div class="hero-actions">
-   <a class="primary-btn" href="#angebote">Angebote entdecken ↗</a>
-   <a class="secondary-btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Discord beitreten</a>
+   <a class="primary-btn" href="#shop">🎮 Shop entdecken</a>
+   <a class="secondary-btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">💬 Discord beitreten</a>
   </div>
   <div class="hero-stats">
-   <div class="stat"><strong>7+</strong><span>Kategorien</span></div>
-   <div class="stat"><strong>24/7</strong><span>Community</span></div>
-   <div class="stat"><strong>100%</strong><span>Gaming-Fokus</span></div>
+   <div class="stat"><strong>7</strong><span>Shop-Kategorien</span></div>
+   <div class="stat"><strong>50 %</strong><span>Neujahrsrabatt</span></div>
+   <div class="stat"><strong>150</strong><span>Mitglieder fürs Event</span></div>
   </div>
  </div>
 </header>
 
-<section id="angebote">
+<section id="rabatt">
+ <div class="discount-box reveal">
+  <div class="discount-inner">
+   <div>
+    <div class="discount-label">🎆 SPECIAL NEW YEAR EVENT</div>
+    <h2>50 % <span>RABATT!</span></h2>
+    <p>50 % Rabatt auf alle Roblox-GUIs bis zum 31. Januar 2027.</p>
+    <div class="timer" id="timer">
+     <div class="time-unit"><strong id="days">--</strong><span>Tage</span></div>
+     <div class="time-unit"><strong id="hours">--</strong><span>Stunden</span></div>
+     <div class="time-unit"><strong id="minutes">--</strong><span>Minuten</span></div>
+     <div class="time-unit"><strong id="seconds">--</strong><span>Sekunden</span></div>
+    </div>
+   </div>
+   <div class="discount-art">🎁</div>
+  </div>
+ </div>
+</section>
+
+<section id="shop">
  <div class="section-head reveal">
-  <span class="eyebrow">UNSERE ANGEBOTE</span>
-  <h2 class="section-title">Finde dein nächstes <span class="gradient-text">Upgrade</span></h2>
-  <p class="section-desc">Entdecke unsere verschiedenen Gaming-Kategorien und finde das passende Angebot für dich.</p>
+  <div class="eyebrow">👑 ELITE STORE PRODUCTS</div>
+  <h2 class="section-title">ENTDECKE UNSEREN <span class="gradient-text">SHOP</span></h2>
+  <p class="section-desc">Finde deine gewünschte Kategorie. Nutze die Suche, um Angebote schneller zu finden.</p>
  </div>
 
- <div class="shop-grid" id="shopGrid">
-  <article class="shop-card reveal" data-search="fortnite coaching training tipps">
-   <div class="card-art"><span>🎯</span></div>
-   <div class="card-content">
-    <span class="card-tag">COACHING</span>
-    <h3>Fortnite Coaching</h3>
-    <p>Verbessere deine Skills und lerne neue Strategien für dein Gameplay.</p>
-    <div class="card-bottom"><span class="card-price">Mehr erfahren</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Anfragen ↗</a></div>
-   </div>
-  </article>
+ <div class="search-panel reveal">
+  <div class="main-search">
+   <span>🔎</span>
+   <input id="shopSearch" type="search" placeholder="Suche nach Coaching, Roblox, Steam...">
+  </div>
+  <div class="category-chips" id="chips">
+   <button class="chip active" data-filter="all">Alle</button>
+   <button class="chip" data-filter="coaching">Coaching</button>
+   <button class="chip" data-filter="fortnite">Fortnite</button>
+   <button class="chip" data-filter="roblox">Roblox</button>
+   <button class="chip" data-filter="brawl">Brawl Stars</button>
+   <button class="chip" data-filter="steam">Steam</button>
+   <button class="chip" data-filter="other">Weitere</button>
+  </div>
+ </div>
 
-  <article class="shop-card reveal" data-search="fortnite produkte gaming">
-   <div class="card-art"><span>⚡</span></div>
+ <div class="shop-grid" id="products">
+
+  <article class="shop-card glass" data-category="coaching" data-name="Fortnite Coaching">
+   <div class="card-art">🎯</div>
    <div class="card-content">
     <span class="card-tag">FORTNITE</span>
-    <h3>Fortnite Produkte</h3>
-    <p>Entdecke unsere Fortnite-Angebote und weitere Informationen.</p>
-    <div class="card-bottom"><span class="card-price">Im Discord</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Ansehen ↗</a></div>
-   </div>
-  </article>
-
-  <article class="shop-card reveal" data-search="roblox gui interfaces design">
-   <div class="card-art"><span>🎮</span></div>
-   <div class="card-content">
-    <span class="card-tag">50 % RABATT</span>
-    <h3>Roblox GUIs</h3>
-    <p>Entdecke moderne Roblox-Oberflächen und Designs für deine Projekte.</p>
-    <div class="card-bottom"><span class="card-price">-50 % bis 31.01.2027</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Ansehen ↗</a></div>
-   </div>
-  </article>
-
-  <article class="shop-card reveal" data-search="brawl stars">
-   <div class="card-art"><span>⭐</span></div>
-   <div class="card-content">
-    <span class="card-tag">BRAWL STARS</span>
-    <h3>Brawl Stars</h3>
-    <p>Gaming-Angebote und Infos rund um Brawl Stars.</p>
-    <div class="card-bottom"><span class="card-price">Im Discord</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Ansehen ↗</a></div>
-   </div>
-  </article>
-
-  <article class="shop-card reveal" data-search="fortnite accounts infos">
-   <div class="card-art"><span>🏆</span></div>
-   <div class="card-content">
-    <span class="card-tag">INFORMATIONEN</span>
-    <h3>Fortnite Infos</h3>
-    <p>Informationen und Neuigkeiten rund um Fortnite.</p>
-    <div class="card-bottom"><span class="card-price">Mehr erfahren</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Ansehen ↗</a></div>
-   </div>
-  </article>
-
-  <article class="shop-card reveal" data-search="steam games">
-   <div class="card-art"><span>🕹️</span></div>
-   <div class="card-content">
-    <span class="card-tag">STEAM</span>
-    <h3>Steam</h3>
-    <p>Entdecke Gaming-Themen und Angebote rund um Steam.</p>
-    <div class="card-bottom"><span class="card-price">Im Discord</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Ansehen ↗</a></div>
-   </div>
-  </article>
-
-  <article class="shop-card reveal" data-search="sonstige produkte andere">
-   <div class="card-art"><span>💎</span></div>
-   <div class="card-content">
-    <span class="card-tag">MEHR</span>
-    <h3>Weitere Produkte</h3>
-    <p>Du suchst etwas anderes? Schau in unserer Community vorbei.</p>
+    <h3>Fortnite Coaching</h3>
+    <p>Verbessere deine Spielweise und informiere dich über unsere Coaching-Angebote.</p>
     <div class="card-bottom"><span class="card-price">Auf Anfrage</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Anfragen ↗</a></div>
    </div>
   </article>
+
+  <article class="shop-card glass" data-category="fortnite" data-name="FN Produkte Fortnite Produkte">
+   <div class="card-art">🎮</div>
+   <div class="card-content">
+    <span class="card-tag">FORTNITE</span>
+    <h3>FN-Produkte</h3>
+    <p>Entdecke unsere Fortnite-bezogenen Produkte und aktuellen Angebote.</p>
+    <div class="card-bottom"><span class="card-price">Auf Anfrage</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Anfragen ↗</a></div>
+   </div>
+  </article>
+
+  <article class="shop-card glass" data-category="roblox" data-name="Roblox GUIs Roblox Interface">
+   <div class="card-art">💜</div>
+   <div class="card-content">
+    <span class="card-tag">ROBLOX</span>
+    <h3>Roblox-GUIs</h3>
+    <p>Entdecke unsere GUI-Angebote für Roblox-Projekte und informiere dich über Designs.</p>
+    <div class="card-bottom"><span class="card-price">50 % Rabatt</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Anfragen ↗</a></div>
+   </div>
+  </article>
+
+  <article class="shop-card glass" data-category="brawl" data-name="Brawl Stars Accounts Brawl Stars">
+   <div class="card-art">🏆</div>
+   <div class="card-content">
+    <span class="card-tag">BRAWL STARS</span>
+    <h3>Brawl-Stars-Accounts</h3>
+    <p>Informationen zu Brawl-Stars-Angeboten. Bitte beachte die geltenden Spielregeln.</p>
+    <div class="card-bottom"><span class="card-price">Informationen</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Mehr erfahren ↗</a></div>
+   </div>
+  </article>
+
+  <article class="shop-card glass" data-category="fortnite" data-name="FN Accounts Fortnite Accounts">
+   <div class="card-art">👑</div>
+   <div class="card-content">
+    <span class="card-tag">FORTNITE</span>
+    <h3>FN-Accounts</h3>
+    <p>Informationen zu Fortnite-Accounts. Account-Transfers können gegen Plattformregeln verstoßen.</p>
+    <div class="card-bottom"><span class="card-price">Informationen</span><a class="card-link" href="https://www.epicgames.com/site/de/tos" target="_blank" rel="noopener">Regeln ansehen ↗</a></div>
+   </div>
+  </article>
+
+  <article class="shop-card glass" data-category="steam" data-name="Steam Accounts Steam Acc">
+   <div class="card-art">🖥️</div>
+   <div class="card-content">
+    <span class="card-tag">STEAM</span>
+    <h3>Steam-Angebote</h3>
+    <p>Gaming-Angebote und Informationen rund um Steam. Beachte die Steam-Nutzungsbedingungen.</p>
+    <div class="card-bottom"><span class="card-price">Informationen</span><a class="card-link" href="https://store.steampowered.com/subscriber_agreement/" target="_blank" rel="noopener">Regeln ansehen ↗</a></div>
+   </div>
+  </article>
+
+  <article class="shop-card glass" data-category="other" data-name="Weitere Produkte Sonstiges">
+   <div class="card-art">✨</div>
+   <div class="card-content">
+    <span class="card-tag">SPECIAL</span>
+    <h3>Weitere Produkte</h3>
+    <p>Hier findest du weitere Angebote und Neuigkeiten aus dem ELITE STORE.</p>
+    <div class="card-bottom"><span class="card-price">Im Discord</span><a class="card-link" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Entdecken ↗</a></div>
+   </div>
+  </article>
+
  </div>
- <div class="no-results" id="noResults">Keine passenden Angebote gefunden.</div>
+ <p class="no-results" id="noResults">🔎 Keine passenden Kategorien gefunden. Versuche einen anderen Suchbegriff.</p>
 </section>
 
 <section id="vorteile">
  <div class="section-head reveal">
-  <span class="eyebrow">WARUM ELITE STORE?</span>
-  <h2 class="section-title">Deine Vorteile bei <span class="gradient-text">uns</span></h2>
-  <p class="section-desc">Gaming, Community und Angebote an einem Ort.</p>
+  <div class="eyebrow">WHY ELITE STORE?</div>
+  <h2 class="section-title">DAS MACHT UNS <span class="gradient-text">BESONDERS</span></h2>
+  <p class="section-desc">Entdecke unsere Community und bleib bei neuen Angeboten auf dem Laufenden.</p>
  </div>
  <div class="benefits">
-  <div class="benefit reveal"><div class="benefit-icon">🚀</div><h3>Einfacher Zugang</h3><p>Finde unsere Angebote direkt über die Website oder Discord.</p></div>
-  <div class="benefit reveal"><div class="benefit-icon">💎</div><h3>Vielfältige Kategorien</h3><p>Verschiedene Gaming-Themen und digitale Produkte.</p></div>
-  <div class="benefit reveal"><div class="benefit-icon">🤝</div><h3>Community</h3><p>Tausche dich mit anderen Mitgliedern aus.</p></div>
-  <div class="benefit reveal"><div class="benefit-icon">✨</div><h3>Updates</h3><p>Bleib über neue Angebote und Aktionen informiert.</p></div>
+  <div class="benefit glass reveal"><div class="benefit-icon">🎮</div><h3>Viele Kategorien</h3><p>Verschiedene Gaming-Bereiche an einem Ort.</p></div>
+  <div class="benefit glass reveal"><div class="benefit-icon">💬</div><h3>Community</h3><p>Tausche dich mit anderen Mitgliedern aus.</p></div>
+  <div class="benefit glass reveal"><div class="benefit-icon">🎁</div><h3>Special Events</h3><p>Bleib über Aktionen und Events informiert.</p></div>
+  <div class="benefit glass reveal"><div class="benefit-icon">⚡</div><h3>Neue Updates</h3><p>Verpasse keine neuen Shop-Angebote.</p></div>
  </div>
 </section>
 
-<section id="community">
+<section id="gewinnspiel">
  <div class="section-head reveal">
-  <span class="eyebrow">ELITE COMMUNITY</span>
-  <h2 class="section-title">Werde Teil der <span class="gradient-text">Community</span></h2>
-  <p class="section-desc">Tritt unserem Discord bei und verpasse keine Neuigkeiten und Aktionen.</p>
+  <div class="eyebrow">🎁 COMMUNITY EVENT</div>
+  <h2 class="section-title">DAS NÄCHSTE <span class="gradient-text">GEWINNSPIEL</span></h2>
+  <p class="section-desc">Wir feiern gemeinsam mit unserer Community!</p>
  </div>
- <div class="giveaway reveal">
-  <div class="giveaway-art"><span>🎁</span></div>
+ <div class="giveaway glass reveal">
+  <div class="giveaway-art">🎁</div>
   <div>
-   <span class="eyebrow">COMMUNITY AKTION</span>
-   <h3>Fortnite-Account-Verlosung</h3>
-   <p>Ab 150 Mitgliedern ist eine Fortnite-Account-Verlosung geplant. Schau auf unserem Discord vorbei, um die Ankündigung und Teilnahmebedingungen zu sehen.</p>
-   <div class="member-progress"><strong>🎯 Ziel: 150 Discord-Mitglieder</strong><small>Die Verlosung ist ab Erreichen des Ziels geplant.</small></div>
-   <a class="primary-btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener" style="margin-top:20px">Zum Discord ↗</a>
+   <span class="card-tag">COMMUNITY MILESTONE</span>
+   <h3>150 DISCORD-MITGLIEDER!</h3>
+   <p>Sobald unser Discord 150 Mitglieder erreicht, ist ein Fortnite-Gewinnspiel geplant. Teilnahmebedingungen und Details werden im Discord bekannt gegeben.</p>
+   <div class="member-progress">
+    <strong>🎯 Ziel: 150 Mitglieder</strong>
+    <small>Der aktuelle Mitgliederstand wird hier nicht live angezeigt.</small>
+   </div>
+   <div style="margin-top:19px"><a class="primary-btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Zum Discord ↗</a></div>
   </div>
  </div>
 </section>
+
+<section id="bestellen">
+ <div class="section-head reveal">
+  <div class="eyebrow">HOW IT WORKS</div>
+  <h2 class="section-title">SO FUNKTIONIERT <span class="gradient-text">DER SHOP</span></h2>
+ </div>
+ <div class="steps">
+  <div class="step glass reveal"><div class="step-number">01</div><h3>Kategorie finden</h3><p>Wähle deine gewünschte Kategorie oder nutze die Suchfunktion.</p></div>
+  <div class="step glass reveal"><div class="step-number">02</div><h3>Informationen ansehen</h3><p>Informiere dich über die jeweiligen Angebote und Bedingungen.</p></div>
+  <div class="step glass reveal"><div class="step-number">03</div><h3>Kontakt aufnehmen</h3><p>Nutze unseren Discord für Fragen zu den zulässigen Angeboten.</p></div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="section-head reveal">
+  <div class="eyebrow">QUESTIONS?</div>
+  <h2 class="section-title">HÄUFIGE <span class="gradient-text">FRAGEN</span></h2>
+ </div>
+ <div class="faq-list">
+  <div class="faq-item glass">
+   <button class="faq-question">Welche Kategorien gibt es? <span>+</span></button>
+   <div class="faq-answer">Fortnite Coaching, FN-Produkte, Roblox-GUIs, Brawl Stars, Fortnite, Steam und weitere Produkte.</div>
+  </div>
+  <div class="faq-item glass">
+   <button class="faq-question">Wie funktioniert die Suche? <span>+</span></button>
+   <div class="faq-answer">Gib oben in der Navigation oder im Shop einen Suchbegriff ein. Passende Kategorien werden direkt angezeigt.</div>
+  </div>
+  <div class="faq-item glass">
+   <button class="faq-question">Wie lange gilt der GUI-Rabatt? <span>+</span></button>
+   <div class="faq-answer">Der angekündigte Neujahrsrabatt von 50 % läuft bis zum 31. Januar 2027.</div>
+  </div>
+  <div class="faq-item glass">
+   <button class="faq-question">Wann gibt es das Gewinnspiel? <span>+</span></button>
+   <div class="faq-answer">Wenn unser Discord-Server 150 Mitglieder erreicht. Die genauen Informationen gibt es dann im Discord.</div>
+  </div>
+  <div class="faq-item glass">
+   <button class="faq-question">Wo bekomme ich Support? <span>+</span></button>
+   <div class="faq-answer">Über unseren Discord-Server kannst du uns kontaktieren.</div>
+  </div>
+ </div>
+</section>
+
+<section id="socials">
+ <div class="section-head reveal">
+  <div class="eyebrow">FOLLOW THE ELITE</div>
+  <h2 class="section-title">FOLGE UNS <span class="gradient-text">ÜBERALL</span></h2>
+  <p class="section-desc">Verpasse keine Videos, Streams und Community-Neuigkeiten.</p>
+ </div>
+ <div class="social-grid">
+  <a class="social glass reveal" href="https://www.tiktok.com/@optimist_live" target="_blank" rel="noopener"><div class="social-icon">🎵</div><h3>TikTok</h3><p>@optimist_live</p></a>
+  <a class="social glass reveal" href="https://www.youtube.com/@OPtimist_live8640" target="_blank" rel="noopener"><div class="social-icon">▶️</div><h3>YouTube</h3><p>OPtimist_live</p></a>
+  <a class="social glass reveal" href="https://www.twitch.tv/optimist_live8640" target="_blank" rel="noopener"><div class="social-icon">🟣</div><h3>Twitch</h3><p>optimist_live8640</p></a>
+  <a class="social glass reveal" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener"><div class="social-icon">💬</div><h3>Discord</h3><p>ELITE STORE Community</p></a>
+ </div>
+</section>
+
+<section id="support">
+ <div class="support-box reveal">
+  <h2>READY TO JOIN THE <span class="gradient-text">ELITE?</span></h2>
+  <p>Werde Teil unserer Community und entdecke die Angebote des ELITE STORE.</p>
+  <a class="primary-btn" href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">💬 Jetzt Discord beitreten</a>
+ </div>
+</section>
+
+<footer>
+ <div class="footer-logo">👑 ELITE STORE</div>
+ <p>Gaming • Roblox GUIs • Community</p>
+ <div class="footer-links">
+  <a href="#home">Startseite</a>
+  <a href="#shop">Shop</a>
+  <a href="#faq">FAQ</a>
+  <a href="https://discord.gg/3PrFThXYJw" target="_blank" rel="noopener">Discord</a>
+ </div>
+ <p>© 2027 ELITE STORE. Alle Rechte vorbehalten.</p>
+ <p>Unabhängiges Community-Angebot. Keine Verbindung zu Roblox, Epic Games, Supercell oder Valve.</p>
+</footer>
+
+<button id="topBtn" aria-label="Nach oben">↑</button>
+
+<script>
+// Mobile-Menü
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("open");
+ menuBtn.textContent=navLinks.classList.contains("open")?"✕":"☰";
+});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+ navLinks.classList.remove("open");
+ menuBtn.textContent="☰";
+}));
+
+// Gemeinsame Produktsuche
+const topSearch=document.getElementById("topSearch");
+const shopSearch=document.getElementById("shopSearch");
+const cards=[...document.querySelectorAll(".shop-card")];
+const chips=[...document.querySelectorAll(".chip")];
+let activeFilter="all";
+
+function searchProducts(value){
+ const term=value.toLowerCase().trim();
+ let shown=0;
+ cards.forEach(card=>{
+  const text=(card.dataset.name+" "+card.textContent).toLowerCase();
+  const matchesText=text.includes(term);
+  const matchesCategory=activeFilter==="all"||card.dataset.category===activeFilter;
+  const visible=matchesText&&matchesCategory;
+  card.style.display=visible?"":"none";
+  if(visible)shown++;
+ });
+ document.getElementById("noResults").style.display=shown?"none":"block";
+ shopSearch.value=value;
+ topSearch.value=value;
+}
+topSearch.addEventListener("input",()=>{
+ searchProducts(topSearch.value);
+ if(topSearch.value.trim())document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+});
+shopSearch.addEventListener("input",()=>searchProducts(shopSearch.value));
+document.getElementById("clearSearch").addEventListener("click",()=>{
+ searchProducts("");
+ topSearch.focus();
+});
+
+chips.forEach(chip=>{
+ chip.addEventListener("click",()=>{
+  chips.forEach(c=>c.classList.remove("active"));
+  chip.classList.add("active");
+  activeFilter=chip.dataset.filter;
+  searchProducts(shopSearch.value);
+ });
+});
+
+// Countdown
+const deadline=new Date("2027-01-31T23:59:59+01:00").getTime();
+function updateTimer(){
+ const left=deadline-Date.now();
+ if(left<=0){
+  document.getElementById("timer").innerHTML="<strong>Der Neujahrsrabatt ist beendet.</strong>";
+  return;
+ }
+ document.getElementById("days").textContent=String(Math.floor(left/86400000)).padStart(2,"0");
+ document.getElementById("hours").textContent=String(Math.floor(left%86400000/3600000)).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(Math.floor(left%3600000/60000)).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(Math.floor(left%60000/1000)).padStart(2,"0");
+}
+updateTimer();
+setInterval(updateTimer,1000);
+
+// FAQ
+document.querySelectorAll(".faq-question").forEach(button=>{
+ button.addEventListener("click",()=>button.parentElement.classList.toggle("open"));
+});
+
+// Scroll-Animationen
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Scroll-Balken und Zurück-nach-oben
+const topBtn=document.getElementById("topBtn");
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ document.getElementById("progress").style.width=(max>0?window.scrollY/max*100:0)+"%";
+ topBtn.classList.toggle("show",window.scrollY>500);
+});
+topBtn.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>
